@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — VELARIS</title>
+  <meta name="description" content="Request consideration for a private VELARIS mandate. Selective engagement, strategic qualification, response within 48 hours.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M8 8l8 16 8-16' fill='none' stroke='%23c9a96a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><span class="mark">◆</span>VELARIS</a>
+      <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="philosophy.html">Philosophy</a>
+        <a href="engagements.html">Engagements</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html" class="nav__cta">Private Mandate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero hero--sub">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <span class="kicker reveal in-view">Private Consideration Only</span>
+        <h1 class="reveal in-view">Application &amp;<br><em>strategic</em> qualification.</h1>
+        <p class="lead reveal in-view">We partner with brands aligned with our philosophy of precision and long-term positioning. Mandate capacity is limited to preserve depth of engagement — submissions are reviewed within 48 hours.</p>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="section">
+      <div class="container container--narrow">
+        <form class="form-shell reveal" id="mandate-form" novalidate>
+          <p style="display:none;" aria-hidden="true"><label>Leave blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="form-section">
+            <h3>Your Information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="title">Professional Title <span class="req">*</span></label>
+                <input type="text" id="title" name="title" required autocomplete="organization-title">
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Brand Information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="company">Company / Brand Name <span class="req">*</span></label>
+                <input type="text" id="company" name="company" required autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="website">Company Website <span class="req">*</span></label>
+                <input type="url" id="website" name="website" placeholder="https://" required>
+              </div>
+              <div class="field">
+                <label for="industry">Industry / Market Segment <span class="req">*</span></label>
+                <input type="text" id="industry" name="industry" required>
+              </div>
+              <div class="field">
+                <label for="revenue">Annual Revenue Range <span class="req">*</span></label>
+                <select id="revenue" name="revenue" required>
+                  <option value="" selected disabled>— Select Range —</option>
+                  <option>$1M – $5M</option>
+                  <option>$5M – $20M</option>
+                  <option>$20M – $50M</option>
+                  <option>$50M – $100M</option>
+                  <option>$100M+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Strategic Objectives</h3>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="objective">What is your primary strategic objective? <span class="req">*</span></label>
+                <textarea id="objective" name="objective" required></textarea>
+              </div>
+              <div class="field">
+                <label for="mandate">Which mandate are you exploring? <span class="req">*</span></label>
+                <select id="mandate" name="mandate" required>
+                  <option value="" selected disabled>— Select Mandate Type —</option>
+                  <option>Brand Architecture Mandate</option>
+                  <option>Digital Architecture Mandate</option>
+                  <option>Authority Expansion Mandate</option>
+                  <option>Not sure — open to discussion</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="timeline">When are you looking to begin? <span class="req">*</span></label>
+                <select id="timeline" name="timeline" required>
+                  <option value="" selected disabled>— Select Timeline —</option>
+                  <option>Immediate (next 30 days)</option>
+                  <option>1–2 months</option>
+                  <option>2–3 months</option>
+                  <option>Flexible — currently exploring</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="positioning">How would you describe your current positioning in market?</label>
+                <textarea id="positioning" name="positioning"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Additional Context</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="referral">How did you hear about VELARIS?</label>
+                <input type="text" id="referral" name="referral">
+              </div>
+              <div class="field field--full">
+                <label for="notes">Anything else we should know?</label>
+                <textarea id="notes" name="notes"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-disclaimer">By submitting this form, you agree that VELARIS may review your information to determine strategic fit. We respect your privacy and use this information for qualification purposes only.</p>
+          <button type="submit" class="btn btn--solid">Submit for Review <span class="arrow">→</span></button>
+          <p id="form-status" class="form-disclaimer" role="status" aria-live="polite" style="margin-top:1.2rem;margin-bottom:0;"></p>
+        </form>
+
+        <div class="text-center mt-3 reveal">
+          <p style="margin-inline:auto;"><strong>Prefer direct communication?</strong></p>
+          <p style="margin-inline:auto;" class="mt-1">Strategic inquiries prioritized — response within 24 business hours.</p>
+          <a href="mailto:contact@velaris.studio" class="text-link mt-2" style="margin-top:1.2rem;">contact@velaris.studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT TO EXPECT -->
+    <section class="section section--tight" style="background: var(--bg-elevated);">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">After Submission</span>
+          <h2>What to expect.</h2>
+        </div>
+        <div class="grid grid--4 reveal-stagger">
+          <article class="card">
+            <span class="card__index">№ 01</span>
+            <h3 style="font-size:1.15rem;">Within 48 Hours</h3>
+            <p>Our team reviews your submission to assess strategic alignment and mandate fit.</p>
+          </article>
+          <article class="card">
+            <span class="card__index">№ 02</span>
+            <h3 style="font-size:1.15rem;">Direct Contact</h3>
+            <p>If qualified, we contact you directly to schedule a 20–30 minute strategic consultation call.</p>
+          </article>
+          <article class="card">
+            <span class="card__index">№ 03</span>
+            <h3 style="font-size:1.15rem;">Strategic Discussion</h3>
+            <p>We discuss your positioning objectives and strategic challenges, and explore alignment with the VELARIS approach.</p>
+          </article>
+          <article class="card">
+            <span class="card__index">№ 04</span>
+            <h3 style="font-size:1.15rem;">Next Steps</h3>
+            <p>If mutual interest exists, we discuss mandate scope, timeline, and investment parameters.</p>
+          </article>
+        </div>
+        <p class="form-disclaimer mt-3 reveal" style="max-width:62em;">Not all submissions move forward. We prioritize brands aligned with our positioning philosophy and selective engagement model — and we communicate candidly about fit.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo"><span class="mark">◆</span>VELARIS</a>
+          <p>A strategic digital consultancy engineering authority and positioning for premium brands — at the intersection of brand architecture, perception science, and digital craft.</p>
+        </div>
+        <div>
+          <h4>Engagements</h4>
+          <ul>
+            <li><a href="engagements.html#brand-architecture">Brand Architecture</a></li>
+            <li><a href="engagements.html#digital-architecture">Digital Architecture</a></li>
+            <li><a href="engagements.html#authority-expansion">Authority Expansion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Information</h4>
+          <ul>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Direct</h4>
+          <p><a href="mailto:contact@velaris.studio">contact@velaris.studio</a></p>
+          <p class="mt-1" style="font-size:0.8rem;">Strategic inquiries prioritized.<br>Response within 24 business hours.</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> VELARIS. All rights reserved.</span>
+        <span>Structure creates authority.</span>
+      </div>
+    </div>
+    <span class="footer__watermark" aria-hidden="true">VELARIS</span>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

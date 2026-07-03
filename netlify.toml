@@ -1,0 +1,87 @@
+# ============================================================
+# VELARIS — Netlify configuration
+# Build, API routing, and security hardening
+# ============================================================
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ---------- API routes ----------
+# Functions register their own paths via `config.path`:
+#   /api/submit            → submit-application
+#   /api/admin/submissions → admin-submissions
+
+# ---------- Block access to backend source & config ----------
+# (defense-in-depth: never serve server code or config as static files)
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/BACKEND-SETUP.md"
+  to = "/index.html"
+  status = 404
+  force = true
+
+# ---------- Security headers (all pages) ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Content Security Policy — only self + Google Fonts
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    # Force HTTPS for 2 years, include subdomains
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Never allow framing (clickjacking)
+    X-Frame-Options = "DENY"
+    # Never MIME-sniff
+    X-Content-Type-Options = "nosniff"
+    # Minimal referrer leakage
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Disable powerful browser features we don't use
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    # Isolate browsing context
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+# ---------- Admin page: never index, never cache ----------
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# ---------- API responses: never cache ----------
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

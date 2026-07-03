@@ -1,0 +1,17 @@
+{
+  "name": "velaris-site",
+  "version": "2.0.0",
+  "description": "VELARIS — strategic digital consultancy. Static front-end + secure Netlify Functions backend.",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  }
+}

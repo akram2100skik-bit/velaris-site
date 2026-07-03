@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Console — VELARIS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M8 8l8 16 8-16' fill='none' stroke='%23c9a96a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .console { min-height: 100svh; padding: 8rem 0 4rem; }
+    .auth-card { max-width: 420px; margin: 12vh auto 0; }
+    .sub-card { margin-bottom: 1.2rem; }
+    .sub-card summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; justify-content: space-between; list-style: none; }
+    .sub-card summary::-webkit-details-marker { display: none; }
+    .sub-card .who { font-family: var(--font-display); font-size: 1.25rem; }
+    .sub-card .when { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .sub-detail { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem 2rem; }
+    .sub-detail div { font-size: 0.9rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .sub-detail dt { font-size: 0.64rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .sub-actions { margin-top: 1.4rem; display: flex; gap: 1rem; }
+    .btn--danger { border-color: rgba(200,80,80,0.4); color: #d99; }
+    .btn--danger:hover { border-color: #c55; color: #0a0a0c; }
+    .btn--danger::before { background: #c55; }
+    .console-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+    .status-line { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="nav scrolled">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><span class="mark">◆</span>VELARIS</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html">Return to Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="console">
+    <div class="container">
+      <!-- AUTH -->
+      <div id="auth" class="card auth-card">
+        <span class="kicker">Private Console</span>
+        <h3 class="mt-2">Authentication required</h3>
+        <p style="font-size:0.9rem;" class="mt-1">Enter your administrator token. It is held in session memory only and never stored.</p>
+        <div class="field mt-2">
+          <label for="token">Admin token</label>
+          <input type="password" id="token" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="login" class="btn btn--solid mt-2" style="width:100%;justify-content:center;">Unlock Console</button>
+        <p id="auth-status" class="status-line mt-1" role="status"></p>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dash" hidden>
+        <div class="console-bar">
+          <div>
+            <span class="kicker">Private Console</span>
+            <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);" class="mt-1">Mandate applications</h2>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:center;">
+            <button id="refresh" class="btn">Refresh</button>
+            <button id="logout" class="btn">Lock</button>
+          </div>
+        </div>
+        <p id="dash-status" class="status-line" role="status"></p>
+        <div id="list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
